@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zona Seker Studio · Grabación y edición de vídeo</title>
+<meta name="description" content="Zona Seker Studio: grabación y edición de vídeo de principio a fin, y también fotografía. Portfolio de trabajos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--surface:#15151a;--line:#2a2a33;--text:#f2f0ea;--muted:#a8a8b2;--accent:#ff4d2e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.55 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.05}
+a{color:inherit}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding-top:26px;padding-bottom:26px}
+.logo{font:700 22px "Bricolage Grotesque",sans-serif;text-decoration:none}
+.logo span{color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:8px 28px}
+nav a{text-decoration:none}
+section{padding:72px 0}
+.hero{padding-top:24px}
+h2{font-size:clamp(32px,4.5vw,46px);font-weight:600;margin-bottom:32px}
+.hero h1{font-size:clamp(36px,5.2vw,68px);font-weight:700;max-width:20ch;margin-bottom:18px}
+.hero p{max-width:36em;color:var(--muted);font-size:19px;margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:32px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;border:1px solid var(--line);font-weight:600;text-decoration:none;color:var(--text)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#0b0b0d}
+.btn.main:hover{color:#0b0b0d;filter:brightness(1.1)}
+.media{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#1d1d24,#101014);overflow:hidden}
+.media video,.media iframe,.media img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.play{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:none;border:0;color:#f2f0ea;font:600 16px "Instrument Sans",sans-serif;cursor:pointer;width:100%}
+.play svg{filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
+.hero .media{border-radius:18px;border:1px solid var(--line)}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:32px}
+.services div{border-top:1px solid var(--line);padding-top:22px}
+.services h3{font-size:26px;margin-bottom:10px}
+.services p,.step p{margin:0;color:var(--muted)}
+
+/* Portfolio: vertical · horizontal · vertical, todos a la misma altura */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.filters button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font:600 15px "Instrument Sans",sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#0b0b0d}
+.work{display:grid;grid-template-columns:81fr 256fr 81fr;gap:24px;align-items:start}
+.work.auto{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.work.auto .card.v{max-width:260px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card.v .media{aspect-ratio:9/16}
+.card .info{padding:16px 18px 20px}
+.card h3{font-size:22px;margin-bottom:4px}
+.card.v h3{font-size:18px}
+.card .meta{color:var(--muted);font-size:15px}
+.card .tag{display:inline-block;color:var(--accent);font-weight:600;font-size:14px;margin-bottom:6px}
+.card.v .play svg{width:44px;height:44px}
+.card.v .play{font-size:13px;gap:8px;padding:0 8px;text-align:center}
+@media (max-width:820px){
+  .work:not(.auto){grid-template-columns:1fr 1fr}
+  .work:not(.auto) .card.h{grid-column:1/-1;order:-1}
+}
+
+/* Fotos: cuadrícula uniforme en vertical 3:4 */
+.lead{max-width:36em;color:var(--muted);margin:-12px 0 28px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery button{padding:0;aspect-ratio:3/4;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);cursor:zoom-in}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:640px){.gallery{grid-template-columns:repeat(2,1fr);gap:10px}}
+dialog#lb{border:0;background:transparent;padding:0;max-width:96vw;max-height:96vh;overflow:visible}
+dialog#lb::backdrop{background:rgba(0,0,0,.9)}
+dialog#lb img{display:block;max-width:96vw;max-height:88vh;border-radius:8px}
+dialog#lb button{display:block;margin:12px auto 0;min-height:44px;padding:0 24px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 15px "Instrument Sans",sans-serif;cursor:pointer}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;padding:0;margin:0;list-style:none;counter-reset:s}
+.step::before{counter-increment:s;content:counter(s);display:block;font:700 54px/1 "Bricolage Grotesque",sans-serif;color:var(--line);margin-bottom:8px}
+.step h3{font-size:20px;margin-bottom:6px}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(28px,5vw,56px)}
+.contact h2{max-width:16em}
+.contact p{color:var(--muted);margin:0 0 24px}
+footer{padding:28px 0 56px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#inicio">ZONA SEKER <span>STUDIO</span></a>
+<nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#portfolio">Portfolio</a><a href="#fotos" id="nav-fotos" hidden>Fotos</a><a href="#proceso">Proceso</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+
+<main>
+<section class="hero" id="inicio"><div class="wrap">
+<h1>Vídeos que se ven, se sienten y se recuerdan.</h1>
+<p>Grabo y edito piezas de vídeo de principio a fin: del primer plano al último corte. Cada plano con intención y cada corte con ritmo, para que nadie quite el vídeo a la mitad.</p>
+<div class="btns"><a class="btn main" href="#portfolio">Ver trabajos</a><a class="btn" href="#contacto">Hablemos</a></div>
+<div class="media" id="showreel"></div>
+</div></section>
+
+<section id="servicios"><div class="wrap">
+<h2>Qué hago</h2>
+<div class="services">
+<div><h3>Grabación</h3><p>Rodaje con imagen, sonido y luz cuidados desde el primer plano, para que el material llegue limpio a edición y no haya que arreglarlo después.</p></div>
+<div><h3>Edición</h3><p>Montaje, ritmo, color y mezcla de audio para convertir horas de material en una pieza clara.</p></div>
+<div><h3>Formatos para redes</h3><p>Versiones verticales y cortas listas para publicar en cada plataforma.</p></div>
+<div><h3>Fotografía</h3><p>Además de vídeo, hago sesiones de fotos con el mismo cuidado de imagen que en cada rodaje.</p></div>
+</div></div></section>
+
+<section id="portfolio"><div class="wrap">
+<h2>Portfolio</h2>
+<div class="filters" id="filters" role="group" aria-label="Filtrar por categoría" hidden></div>
+<div class="work" id="work"></div>
+</div></section>
+
+<section id="fotos" hidden><div class="wrap">
+<h2>También hacemos fotos</h2>
+<p class="lead">Además de vídeo, hacemos fotografía: retratos, detalles y lo que haga falta, con la misma mirada que ponemos en cada rodaje.</p>
+<div class="gallery" id="gallery"></div>
+</div></section>
+
+<section id="proceso"><div class="wrap">
+<h2>Cómo trabajamos</h2>
+<ol class="steps">
+<li class="step"><h3>Brief</h3><p>Hablamos de objetivo, tono y plazos.</p></li>
+<li class="step"><h3>Rodaje</h3><p>Grabamos el material necesario.</p></li>
+<li class="step"><h3>Edición</h3><p>Montaje, color y sonido, con una ronda de revisión.</p></li>
+<li class="step"><h3>Entrega</h3><p>Archivos finales en los formatos que necesites.</p></li>
+</ol>
+</div></section>
+
+<section id="contacto"><div class="wrap"><div class="contact">
+<h2>¿Tienes un proyecto de vídeo en mente?</h2>
+<p>Cuéntame qué necesitas y te respondo con una propuesta.</p>
+<a class="btn main" href="mailto:zonasekerteam@gmail.com">zonasekerteam@gmail.com</a>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><span>© Zona Seker Studio</span><span><a href="https://www.instagram.com/zonaseker" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@zonaseker" target="_blank" rel="noopener">YouTube</a></span></div></footer>
+
+<dialog id="lb" aria-label="Foto ampliada"><img id="lbimg" alt=""><button type="button" id="lbclose">Cerrar</button></dialog>
+
+<script>
+/* ============ AQUÍ AÑADES TUS VÍDEOS ============
+   type: "file"    -> archivo en /videos (src: "videos/mi-video.mp4", poster opcional: "posters/mi-video.jpg")
+   type: "youtube" -> id: lo que va tras ?v= (o tras youtu.be/ o /shorts/)
+   type: "vimeo"   -> id: el número de la URL
+   orient: "v" (vertical 9:16) o "h" (horizontal 16:9)
+   Con exactamente 3 vídeos en orden v, h, v se muestra vertical · horizontal · vertical a la misma altura.
+   Con otra combinación se muestran en cuadrícula. Si hay más de 6, aparecen filtros por categoría.
+   Si src/id está vacío se muestra un hueco "Vídeo pendiente". */
+const SHOWREEL = { type:"youtube", id:"k1Xxkmw8tUU", title:"Showreel" };
+const VIDEOS = [
+  { title:"Tu verdad",        category:"Videoclip", meta:"Seker",             orient:"v", type:"youtube", id:"V5RdMO2d9ZQ" },
+  { title:"Cinematic shoot",  category:"Vídeo",     meta:"Zona Seker Studio", orient:"h", type:"youtube", id:"IcOdp3rj35E" },
+  { title:"Pequeñitos",       category:"Videoclip", meta:"Seker",             orient:"v", type:"youtube", id:"abNdXR5_GOQ" },
+];
+
+/* ============ AQUÍ AÑADES TUS FOTOS ============
+   Copia las imágenes a la carpeta /fotos (JPG o WebP, unos 1400 px de ancho, menos de 400 KB cada una).
+   Se muestran en vertical 3:4, de tres en tres. Mientras esté vacío, la sección Fotos no se muestra. */
+const PHOTOS = [
+  { src:"fotos/01-retrato-bn.jpg",            alt:"Retrato en blanco y negro con gafas de pasta" },
+  { src:"fotos/02-perfil-chaqueta-negra.jpg", alt:"Retrato de perfil con chaqueta negra bordada frente a unos edificios" },
+  { src:"fotos/03-cazadora-roja.jpg",         alt:"Retrato de cuerpo entero con cazadora roja y negra junto a un portón gris" },
+  { src:"fotos/04-perro-blanco.jpg",          alt:"Perrito blanco apoyado sobre una mesa de madera" },
+  { src:"fotos/05-perro-perfil.jpg",          alt:"Perro de perfil con pelo largo gris y beige" },
+  { src:"fotos/06-miniatura-orco.jpg",        alt:"Miniatura de orco pintada a mano sobre su peana" },
+];
+/* ================================================= */
+
+const PLAY='<svg width="64" height="64" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle cx="28" cy="28" r="27" stroke="currentColor" stroke-width="2"/><path d="M23 18l17 10-17 10V18z" fill="currentColor"/></svg>';
+
+function thumb(v){return v.poster||(v.type==="youtube"&&v.id?"https://i.ytimg.com/vi/"+encodeURIComponent(v.id)+"/hqdefault.jpg":"")}
+function ready(v){return v.type==="file"?!!v.src:!!v.id}
+function mountMedia(box,v){
+  box.textContent="";
+  if(thumb(v)){const i=document.createElement("img");i.onerror=()=>i.remove();i.src=thumb(v);i.alt="";i.loading="lazy";box.append(i)}
+  const b=document.createElement("button");b.className="play";b.type="button";
+  b.innerHTML=PLAY+"<span></span>";
+  b.querySelector("span").textContent=ready(v)?"Reproducir: "+v.title:"Vídeo pendiente";
+  if(!ready(v)){b.disabled=true;b.style.cursor="default";b.setAttribute("aria-label","Vídeo pendiente: "+v.title)}
+  else b.addEventListener("click",()=>{
+    let el;
+    if(v.type==="file"){el=document.createElement("video");el.src=v.src;el.controls=true;el.autoplay=true;el.playsInline=true;if(v.poster)el.poster=v.poster}
+    else{el=document.createElement("iframe");el.allow="autoplay; fullscreen; picture-in-picture";el.referrerPolicy="strict-origin-when-cross-origin";el.allowFullscreen=true;el.title=v.title;
+      el.src=v.type==="youtube"?"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(v.id)+"?autoplay=1&rel=0":"https://player.vimeo.com/video/"+encodeURIComponent(v.id)+"?autoplay=1"}
+    box.textContent="";box.append(el);
+  });
+  box.append(b);
+  if(v.type==="youtube"&&v.id){const a=document.createElement("a");a.href="https://www.youtube.com/watch?v="+encodeURIComponent(v.id);a.target="_blank";a.rel="noopener";a.textContent="Abrir en YouTube";a.style.cssText="position:absolute;right:14px;bottom:12px;font-size:14px;background:rgba(0,0,0,.6);padding:6px 12px;border-radius:999px;color:#fff;text-decoration:none";box.append(a)}
+}
+mountMedia(document.getElementById("showreel"),SHOWREEL);
+
+/* Portfolio */
+const work=document.getElementById("work"),filters=document.getElementById("filters");
+if(!(VIDEOS.length===3&&VIDEOS.map(v=>v.orient).join()==="v,h,v"))work.classList.add("auto");
+VIDEOS.forEach(v=>{
+  const c=document.createElement("article");c.className="card "+(v.orient==="v"?"v":"h");c.dataset.cat=v.category||"";
+  const m=document.createElement("div");m.className="media";
+  const info=document.createElement("div");info.className="info";
+  if(v.category){const tag=document.createElement("span");tag.className="tag";tag.textContent=v.category;info.append(tag)}
+  const h=document.createElement("h3");h.textContent=v.title;info.append(h);
+  if(v.meta){const meta=document.createElement("div");meta.className="meta";meta.textContent=v.meta;info.append(meta)}
+  c.append(m,info);work.append(c);mountMedia(m,v);
+});
+if(VIDEOS.length>6){
+  filters.hidden=false;
+  ["Todos",...new Set(VIDEOS.map(v=>v.category).filter(Boolean))].forEach((cat,i)=>{
+    const b=document.createElement("button");b.type="button";b.textContent=cat;b.setAttribute("aria-pressed",i===0);
+    b.addEventListener("click",()=>{
+      filters.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+      work.querySelectorAll(".card").forEach(c=>{c.hidden=!(cat==="Todos"||c.dataset.cat===cat)});
+    });
+    filters.append(b);
+  });
+}
+
+/* Fotos */
+if(PHOTOS.length){
+  const gal=document.getElementById("gallery"),lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg");
+  document.getElementById("fotos").hidden=false;
+  document.getElementById("nav-fotos").hidden=false;
+  PHOTOS.forEach(ph=>{
+    const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Ampliar foto"+(ph.alt?": "+ph.alt:""));
+    const i=document.createElement("img");i.src=ph.src;i.alt=ph.alt||"";i.loading="lazy";b.append(i);
+    b.addEventListener("click",()=>{lbimg.src=ph.src;lbimg.alt=ph.alt||"";lb.showModal()});
+    gal.append(b);
+  });
+  lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+  document.getElementById("lbclose").addEventListener("click",()=>lb.close());
+}
+</script>
+</body>
+</html>
